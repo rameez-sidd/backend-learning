@@ -1,0 +1,4 @@
+extended: true: Allows for rich objects and arrays to be encoded into the URL-encoded format, using the qs library. This is generally recommended.
+extended: false: Uses the querystring library, which does not support nested objects.
+Example:
+Consider an HTML form that sends URL-encoded data:

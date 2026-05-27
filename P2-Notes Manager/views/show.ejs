@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/show.css">
+    <title>
+        <%= filename.substring(0, filename.lastIndexOf('.')) %>
+    </title>
+</head>
+
+<body>
+    <main>
+        <a href="/" id="go-back-btn">Go back to Home</a>
+        <div id="note-box">
+            <h1 id="note-title">
+                <%= filename.substring(0, filename.lastIndexOf('.')) %>
+            </h1>
+            <div id="note-content">
+                <%= fileData %>
+            </div>
+        </div>
+    </main>
+
+</body>
+
+</html>

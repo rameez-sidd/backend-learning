@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/edit.css">
+    <title><%= filename.substring(0, filename.lastIndexOf('.')) %></title>
+</head>
+
+<body>
+    <main>
+        <a href="/" id="go-back-btn">Go back to Home</a>
+        <div id="note-box">
+            <form action="/edit" method="post">
+                <div>
+                    <input name="note_title" id="note-title" value="<%= filename.substring(0, filename.lastIndexOf('.')) %>">
+                    <input type="hidden" name="prev_title" value="<%= filename %>">
+                    <textarea name="note_content" id="note-content"><%= fileData %></textarea>  
+                </div>
+                
+                <input id="save-btn" type="submit" value="Save changes">
+            </form>
+
+        </div>
+    </main>
+
+
+    <script type="text/javascript">
+        textarea = document.querySelector("#note-content");
+        textarea.addEventListener('input', autoResize, false);
+
+        function autoResize() {
+            this.style.height = 'auto';
+            this.style.height = this.scrollHeight + 'px';
+        }
+    </script>
+</body>
+
+</html>
